@@ -6,7 +6,7 @@ A practice React app for browsing technology stories. It shows the Hacker News f
 
 **Tech stack:** React 18, Create React App, Bootstrap 5, the keyless Hacker News search API, Jest and Testing Library.
 
-**Live site:** NEWS_URL
+**Live site:** https://hn-news-app-demo.vercel.app
 
 ## Run it
 
