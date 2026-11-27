@@ -1,18 +1,19 @@
-import React from 'react'
+const site = (url) => new URL(url).hostname.replace(/^www\./, '');
 
-const NewsItem = (props) => {
-    return (
-        <div>
-            <div className="card" style={{ width: "18rem" }}>
-                <img src={props.imageUrl} className="card-img-top" alt="..." />
-                <div className="card-body">
-                    <h5 className="card-title">{props.title}...</h5>
-                    <p className="card-text">{props.description}</p>
-                    <a href={props.url} className="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-    )
-}
+const NewsItem = ({ title, url, author, points, comments, date }) => (
+  <article className="card h-100">
+    <div className="card-body d-flex flex-column">
+      <h2 className="card-title h5">{title}</h2>
+      <p className="card-text text-body-secondary small">
+        {site(url)} &middot; {new Date(date).toLocaleDateString()} &middot; by {author}
+        <br />
+        {points} points &middot; {comments} comments
+      </p>
+      <a href={url} className="btn btn-primary mt-auto align-self-start" target="_blank" rel="noopener noreferrer">
+        Read story
+      </a>
+    </div>
+  </article>
+);
 
-export default NewsItem
+export default NewsItem;
